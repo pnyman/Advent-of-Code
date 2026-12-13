@@ -5,7 +5,7 @@ proc solve_1 {fh} {
     set floor 0
     while { ![eof $fh] } {
         set x [read $fh 1]
-        if { $x == "(" } {
+        if { $x == "("} {
             incr floor 1
         } elseif { $x == ")" } {
             incr floor -1

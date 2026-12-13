@@ -17,11 +17,11 @@
 
 (defparameter keypad2
   (make-array '(5 5) :initial-contents
-              '(("" "" "1" "" "")
-                ("" "2" "3" "4" "")
+              '((nil nil "1" nil nil)
+                (nil "2" "3" "4" nil)
                 ("5" "6" "7" "8" "9")
-                ("" "A" "B" "C" "")
-                ("" "" "D" "" ""))))
+                (nil "A" "B" "C" nil)
+                (nil nil "D" nil nil))))
 
 (defun solve-1 (input)
   (let ((row 1) (col 1) (code))
@@ -36,13 +36,13 @@
     (format nil "~{~a~}" (reverse code))))
 
 (defun solve-2 (input)
-  (let ((row 2) (col 1) (code))
+  (let ((row 2) (col 0) (code))
     (dolist (line input)
       (dolist (c (coerce line 'list))
         (case c
-          (#\R (and (< col 4) (plusp (length (aref keypad2 row (1+ col)))) (incf col)))
-          (#\L (and (> col 0) (plusp (length (aref keypad2 row (1- col)))) (decf col)))
-          (#\D (and (< row 4) (plusp (length (aref keypad2 (1+ row) col))) (incf row)))
-          (#\U (and (> row 0) (plusp (length (aref keypad2 (1- row) col))) (decf row)))))
+          (#\R (and (< col 4) (aref keypad2 row (1+ col)) (incf col)))
+          (#\L (and (> col 0) (aref keypad2 row (1- col)) (decf col)))
+          (#\D (and (< row 4) (aref keypad2 (1+ row) col) (incf row)))
+          (#\U (and (> row 0) (aref keypad2 (1- row) col) (decf row)))))
       (push (aref keypad2 row col) code))
     (format nil "~{~a~}" (reverse code))))

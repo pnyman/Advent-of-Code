@@ -12,10 +12,9 @@
   (str:split ", " (uiop:read-file-line "../input/day-01.txt")))
 
 (defun turn (way dir)
-  (let ((directions '(N E S W)))
-    (if (eq way #\R)
-        (nth (mod (+ (position dir directions) 1) 4) directions)
-        (nth (mod (+ (position dir directions) 3) 4) directions))))
+  (let ((directions '(N E S W))
+        (x (if (eq way #\R) 1 3)))
+    (nth (mod (+ (position dir directions) x) 4) directions)))
 
 (defun solve (input)
   (let ((position (list :x 0 :y 0))
@@ -29,7 +28,7 @@
           (W (decf (getf position :x)))
           (N (incf (getf position :y)))
           (S (decf (getf position :y))))
-        (when (not location)
+        (unless location
           (if (gethash position ht)
               (setf location (copy-list position))
               (setf (gethash (copy-list position) ht) t)))))

@@ -58,7 +58,7 @@
 ;; 123
 ;; AFBUPZBJPS
 (defun solve (input)
-  (let ((screen (2d-array-to-list (make-array '(6 50)))))
+  (let ((screen (old2d-array-to-list (make-array '(6 50)))))
     (dolist (instruction input)
       (if (eq (getf instruction :action) 'rect)
           (loop for row below (getf instruction :row) do

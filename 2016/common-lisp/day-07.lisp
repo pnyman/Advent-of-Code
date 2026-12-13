@@ -37,7 +37,7 @@
 
 (defun supports-ssl-p (parts)
   (loop for part in parts for i from 0 when (evenp i) do
-    (loop for aba in (find-abas part)  for bab = (make-bab aba) do
+    (loop for aba in (find-abas part) for bab = (make-bab aba) do
       (loop for part in parts for j from 0
             when (and (oddp j)
                       (str:containsp bab part))

@@ -5,9 +5,12 @@
 (use-package :arrow-macros)
 
 (defpackage AoC-2016-05
-  (:use :cl))
+  (:use :cl)
+  (:use :arrow-macros))
 
 (in-package :AoC-2016-05)
+
+(declaim (optimize (speed 3) (safety 0)))
 
 (defun make-checksum (str num)
   (-<> (concatenate 'string str (write-to-string num))
